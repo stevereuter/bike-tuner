@@ -1,0 +1,14 @@
+<div class="ride-controls">
+  <label class="cadence-control">
+    <span>Cadence</span>
+    <input type="number" min="1" max="200" [ngModel]="cadence" (ngModelChange)="cadenceChange.emit($event)" />
+    <small>RPM</small>
+  </label>
+  <label class="unit-control">
+    <span>Speed unit</span>
+    <select [ngModel]="speedUnit" (ngModelChange)="speedUnitChange.emit($event)">
+      <option value="km/h">KPH</option>
+      <option value="mph">MPH</option>
+    </select>
+  </label>
+</div>

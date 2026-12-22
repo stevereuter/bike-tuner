@@ -1,70 +1,59 @@
-# Getting Started with Create React App
+# Bike Tuner
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Bike Tuner is a single-page Angular app for comparing the low and high ends of two bicycle gear setups. Use it to evaluate a proposed drivetrain change before buying components.
 
-## Available Scripts
+## What It Does
 
-In the project directory, you can run:
+- Compares two setups with a wheel size, front chainring, and cassette range for each.
+- Calculates lowest-gear and highest-gear ratios.
+- Estimates low- and high-gear speed at a selected cadence.
+- Switches speed output between KPH and MPH.
+- Saves the current comparison in browser local storage, so it survives page reloads.
 
-### `npm start`
+Cassette ranges accept a smallest-to-largest tooth count, such as `11-34` or `10-52`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Calculation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Speed is calculated from cadence, gear ratio, and estimated wheel circumference:
 
-### `npm test`
+```text
+speed (km/h) = cadence (RPM) x (chainring teeth / cog teeth) x wheel circumference (m) x 60 / 1000
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The largest cassette cog produces the lowest gear; the smallest cog produces the highest gear. MPH is converted from KPH using `0.621371`.
 
-### `npm run build`
+Wheel circumference values are estimates for common wheel and tire combinations. Actual speed and rollout vary with tire size and pressure.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Run Locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Requirements: Node.js 24+ and npm.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run eject`
+Open `http://localhost:4200/`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Commands
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start       # Start the development server
+npm run build   # Create a production build in dist/
+npm test        # Run Angular tests, when present
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Deploy to GitHub Pages
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The GitHub Actions workflow deploys the production build to GitHub Pages whenever
+changes are pushed to `master`. You can also run it manually from the Actions tab.
+The build uses `/bike-tuner/` as its base path for the project site.
 
-## Learn More
+## Structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `src/app/comparison-store.ts`: application state, local-storage persistence, wheel options, and calculated results.
+- `src/app/gear-calculator.ts`: pure gear-ratio and speed calculation.
+- `src/app/gear-setup-card/`: reusable drivetrain-input card used for both setups.
+- `src/app/global-settings/`: cadence and speed-unit controls.
+- `src/app/speed-comparison/`: output table for the two setups.
+- `src/app/app-header/` and `src/app/comparison-intro/`: static page sections.

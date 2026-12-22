@@ -1,0 +1,3 @@
+:host { --ink: #1d2925; --muted: #6d7773; --line: #d9ded7; --lime: #c7ed4f; --forest: #254c3e; display: block; min-height: 100vh; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 56px; }.intro { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 66px 0 42px; }.setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+@media (max-width: 680px) { main { padding: 22px 16px 38px; }.intro { display: block; padding: 46px 0 32px; }.intro app-global-settings { margin-top: 26px; }.setup-grid { grid-template-columns: 1fr; } }

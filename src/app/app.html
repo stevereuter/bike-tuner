@@ -1,0 +1,20 @@
+<main>
+  <app-header />
+
+  <section class="intro">
+    <app-comparison-intro />
+    <app-global-settings [cadence]="store.comparison().cadence" [speedUnit]="store.comparison().speedUnit" (cadenceChange)="store.updateCadence($event)" (speedUnitChange)="store.updateSpeedUnit($event)" />
+  </section>
+
+  <section class="setup-grid" aria-label="Gear setup inputs">
+    @for (setup of store.comparison().setups; track $index; let index = $index) {
+      <app-gear-setup-card [setup]="setup" [wheelSizes]="store.wheelSizes" [result]="store.results()[index]" [number]="index + 1" [highlighted]="index === 1" (setupChange)="store.updateSetup(index, $event)" />
+    }
+  </section>
+
+  @if (store.results()[0]; as firstResult) {
+    @if (store.results()[1]; as secondResult) {
+      <app-speed-comparison [firstSetup]="store.comparison().setups[0]" [secondSetup]="store.comparison().setups[1]" [firstResult]="firstResult" [secondResult]="secondResult" [cadence]="store.comparison().cadence" [speedUnit]="store.comparison().speedUnit" />
+    }
+  }
+</main>

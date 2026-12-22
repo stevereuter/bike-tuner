@@ -1,0 +1,46 @@
+<article class="setup-card" [class.new-setup]="highlighted">
+  <div class="card-heading">
+    <span class="setup-number">0{{ number }}</span>
+    <input class="setup-name" [ngModel]="setup.name" (ngModelChange)="update({ name: $event })" [attr.aria-label]="'Name for setup ' + number" />
+  </div>
+
+  <div class="field-grid">
+    <label>
+      <span>Wheel size</span>
+      <select [ngModel]="setup.wheelSize" (ngModelChange)="update({ wheelSize: $event })">
+        @for (wheel of wheelSizes; track wheel.value) {
+          <option [value]="wheel.value">{{ wheel.label }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Front chainring</span>
+      <div class="number-field">
+        <input type="number" min="1" max="100" [ngModel]="setup.chainring" (ngModelChange)="update({ chainring: $event })" />
+        <small>TEETH</small>
+      </div>
+    </label>
+
+    <label class="cassette-field">
+      <span>Cassette range</span>
+      <input type="text" inputmode="numeric" placeholder="e.g. 11-34" [ngModel]="setup.cassette" (ngModelChange)="update({ cassette: $event })" />
+      <small>Enter smallest-largest cog teeth</small>
+    </label>
+  </div>
+
+  @if (result) {
+    <div class="range-strip">
+      <div>
+        <span>Climbing gear</span>
+        <strong>{{ result.lowRatio | number: '1.2-2' }}<small> : 1</small></strong>
+      </div>
+      <div>
+        <span>Top gear</span>
+        <strong>{{ result.highRatio | number: '1.2-2' }}<small> : 1</small></strong>
+      </div>
+    </div>
+  } @else {
+    <p class="input-error">Enter a valid cassette range, such as 11-34.</p>
+  }
+</article>

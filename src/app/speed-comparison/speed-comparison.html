@@ -1,0 +1,26 @@
+<section class="results" aria-labelledby="results-title">
+  <div class="results-heading">
+    <p class="eyebrow">At {{ cadence }} RPM</p>
+    <h2 id="results-title">Speed comparison</h2>
+  </div>
+  <div class="speed-table" role="table" [attr.aria-label]="'Speed comparison in ' + speedUnit">
+    <div class="table-row table-header" role="row">
+      <span role="columnheader">Gear edge</span>
+      <span role="columnheader">{{ firstSetup.name }}</span>
+      <span role="columnheader">{{ secondSetup.name }}</span>
+      <span role="columnheader">Change</span>
+    </div>
+    @for (edge of edges; track edge.speed) {
+      @let firstSpeed = firstResult[edge.speed];
+      @let secondSpeed = secondResult[edge.speed];
+      @let change = difference(firstSpeed, secondSpeed);
+      <div class="table-row" role="row">
+        <div role="cell"><span class="edge-dot" [class.low]="edge.style === 'low'" [class.high]="edge.style === 'high'"></span>{{ edge.label }}</div>
+        <strong role="cell">{{ displaySpeed(firstSpeed) | number: '1.1-1' }} <small>{{ speedUnit }}</small></strong>
+        <strong role="cell">{{ displaySpeed(secondSpeed) | number: '1.1-1' }} <small>{{ speedUnit }}</small></strong>
+        <span role="cell" class="change" [class.positive]="change > 0">{{ change >= 0 ? '+' : '' }}{{ displaySpeed(change) | number: '1.1-1' }} {{ speedUnit }}</span>
+      </div>
+    }
+  </div>
+  <p class="calculation-note">Speed = cadence x gear ratio x wheel circumference. Results are estimates; tyre size changes actual rollout.</p>
+</section>
